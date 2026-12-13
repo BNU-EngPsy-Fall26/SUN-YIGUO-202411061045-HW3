@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7C95C">
+  <meta name="description" content="从一个概念、一次使用体验或一个设计疑问开始，学习工程心理学。">
+  <title>工程心理学小兔助手</title>
+  <link rel="icon" href="assets/rabbit-avatar.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="sr-only" href="#question">跳到提问输入框</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="学习任务与课程内容">
+      <svg class="side-decor" viewBox="0 0 150 100" aria-hidden="true">
+        <path d="M-5 19C39 8 91 24 155 4" fill="none" stroke="#64B99A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M28 17v22M79 17v35M126 11v24" stroke="#B78055" stroke-width="2"/>
+        <circle cx="28" cy="47" r="10" fill="#F3798F"/><circle cx="79" cy="61" r="12" fill="#F7C95C"/><circle cx="126" cy="44" r="9" fill="#72A7E8"/>
+        <path d="m102 75 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#F49C70"/>
+      </svg>
+      <div class="side-brand">
+        <img src="assets/rabbit-avatar.png" alt="小兔助手头像">
+        <div class="brand-copy"><strong>小兔助手</strong><span>ENGINEERING PSYCHOLOGY</span></div>
+      </div>
+      <h2 class="section-label">你想从哪里开始？</h2>
+      <div class="task-list">
+        <button class="task-button task-concept" type="button" data-task="concept" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7c5-1 8 0 11 3v17c-3-3-6-4-11-3zM27 7c-5-1-8 0-11 3v17c3-3 6-4 11-3z"/><path d="M9 12h4M9 16h4M19 12h4M19 16h4"/></svg>
+          <span class="task-text"><strong>弄懂一个概念</strong><small>说出名词，或直接说出你分不清的地方</small></span>
+        </button>
+        <button class="task-button task-life" type="button" data-task="life" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7M10 14h8M14 10v8"/></svg>
+          <span class="task-text"><strong>分析一次使用体验</strong><small>说说在哪里、使用什么、哪一步不顺利</small></span>
+        </button>
+        <button class="task-button task-research" type="button" data-task="research" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V6M5 26h23M9 21l5-6 5 3 7-9"/><circle cx="9" cy="21" r="1.5"/><circle cx="14" cy="15" r="1.5"/><circle cx="19" cy="18" r="1.5"/><circle cx="26" cy="9" r="1.5"/></svg>
+          <span class="task-text"><strong>探索一个设计疑问</strong><small>把好奇变成能观察、能比较的小研究</small></span>
+        </button>
+      </div>
+      <div class="curriculum">
+        <div class="curriculum-heading"><h2 class="section-label">课程内容</h2><span>点章节看介绍</span></div>
+        <div class="chapter-list" id="chapterList"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="color-ribbon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <header class="topbar">
+        <div class="topbar-title"><h1>工程心理学小兔助手</h1><p>从日常体验出发，理解人与设计</p></div>
+        <div class="top-actions">
+          <button class="text-button principles-open" id="openPrinciples" type="button">人因设计</button>
+          <button class="text-button learning-open" id="openLearning" type="button">学习中心</button>
+          <button class="text-button course-open" id="openCourse" type="button">课程内容</button>
+          <button class="text-button" id="reset" type="button">新对话</button>
+        </div>
+      </header>
+
+      <section class="log" id="log" aria-label="对话记录" aria-live="polite">
+        <div class="log-inner" id="logInner">
+          <div class="welcome" id="welcome">
+            <div class="welcome-heading">
+              <img src="assets/rabbit-avatar.png" alt="">
+              <div><h2>你好，我是小兔。</h2><p>不必先懂专业术语，也不用知道该问哪一章。</p></div>
+              <svg class="welcome-stars" viewBox="0 0 90 90" aria-hidden="true"><path d="m21 8 4 10 11 1-9 7 3 11-9-6-10 6 3-11-8-7 11-1z" fill="#F7C95C"/><circle cx="65" cy="25" r="10" fill="#F49AB1"/><circle cx="58" cy="61" r="8" fill="#77CBB7"/><path d="m79 49 2 5 6 1-5 4 2 6-5-3-6 3 2-6-5-4 6-1z" fill="#83AFEA"/></svg>
+            </div>
+            <p class="welcome-copy">地图看不懂、提示音太多、操作步骤记不住，或者某个按钮总找不到——这些日常体验都可以聊。你也可以复习一个概念，或把一个好奇的问题整理成简单的小研究。</p>
+            <div class="start-hint"><strong>不知道怎么描述？</strong><span>先选择一件事，小兔会先告诉你怎样开始。</span></div>
+            <p class="quick-label">下面的具体情境也可以作为起点。点一下只会填入输入框，你可以修改后再发送。</p>
+            <div class="quick-list" id="quickList"></div>
+            <p class="draft-hint" id="draftHint" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <form class="composer" id="chatForm">
+        <div class="composer-inner">
+          <div class="input-row">
+            <div class="input-wrap">
+              <label class="sr-only" for="question">输入你的问题或经历</label>
+              <textarea id="question" rows="1" maxlength="4000" placeholder="输入问题、体验或疑问……" required></textarea>
+            </div>
+            <button id="send" type="submit">发送</button>
+          </div>
+          <div class="composer-note"><span>请勿输入姓名、学号等个人信息；回答请对照课程资料核实。</span><button class="note-link" id="help" type="button">使用与隐私</button><span class="key-hint">Enter 发送 · Shift+Enter 换行</span></div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <dialog class="course-dialog" id="courseDialog" aria-labelledby="courseTitle">
+    <button class="dialog-close" type="button" data-close="courseDialog" aria-label="关闭课程内容">×</button>
+    <h2 id="courseTitle">课程内容</h2>
+    <p class="dialog-intro">可以按顺序学习，也可以只找与你的问题最相关的一章。展开章节后，点击示例会填入输入框，不会自动发送。</p>
+    <div id="courseAccordion"></div>
+  </dialog>
+
+  <dialog class="learning-dialog" id="learningDialog" aria-labelledby="learningDialogTitle">
+    <button class="dialog-close" type="button" data-close="learningDialog" aria-label="关闭学习中心">×</button>
+    <div class="learning-shell">
+      <aside class="learning-sidebar">
+        <p class="eyebrow">W1—W10 LEARNING CENTER</p>
+        <h2 id="learningDialogTitle">每周知识卡</h2>
+        <p>图谱、原理图、讲解、示例和真实出处。</p>
+        <nav id="learningNav" aria-label="选择每周知识卡"></nav>
+        <p class="learning-privacy">W8 教学体验仅在本页运行，不上传操作数据。</p>
+      </aside>
+      <main class="learning-main" id="learningMain" tabindex="0"></main>
+    </div>
+  </dialog>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <button class="dialog-close" type="button" data-close="helpDialog" aria-label="关闭使用说明">×</button>
+    <h2 id="helpTitle">使用与隐私</h2>
+    <p>这里可以讨论工程心理学概念和日常设计体验。当前内容包括 W1—W10；W10 主题为工作负荷与多资源理论。</p>
+    <h3>你可以怎样说</h3>
+    <ul>
+      <li>复习概念：直接说概念名称，或说出你卡住的地方。</li>
+      <li>分析体验：描述在哪里、使用什么、想完成什么、哪一步不顺利，不必先下结论。</li>
+      <li>探索设计疑问：先说好奇的问题，小兔会逐步帮你整理观察或比较的方法。</li>
+    </ul>
+    <h3>需要注意</h3>
+    <p>对话会记录在课程服务器上用于作业评估。请匿名化材料，不输入个人信息、账号或密钥。助手不代做考试和完整作业，不做医疗或心理诊断，不编造研究或实验数据。回答可能出错，请对照课程资料和研究依据核实。</p>
+    <h3>公开学习中心</h3>
+    <p>顶部“学习中心”可打开 W1—W10 每周知识卡，查看知识图谱、原理图、具体讲解、示例和真实出处。W8 还可阅读公开技能文件并体验三项本地教学活动；体验数据不上传课程服务器。</p>
+    <h3>研究依据怎样来</h3>
+    <p>提问时，页面会从随网站提供的<strong>已核验文献库</strong>检索相关教材、原始研究、方法论文或官方报告，并把当次证据一并交给模型。回答下方的“研究依据”卡片可展开查看研究者、年份、目的、方法、结果、结论边界和真实链接。这里不是实时联网搜索；没有检索到证据时，助手应明确说明材料限制，而不能补造作者、年份、DOI 或页码。</p>
+    <h3>网页为什么这样设计</h3>
+    <p>“人因设计说明”逐条列出界面所采用的课程原则、具体位置和作用，便于核对设计与工程心理学知识的对应关系。</p>
+    <button class="text-button" id="openPrinciplesFromHelp" type="button">打开人因设计说明</button>
+    <div class="dialog-actions"><button class="primary-button" type="button" data-close="helpDialog">知道了</button></div>
+  </dialog>
+
+  <dialog class="principles-dialog" id="principlesDialog" aria-labelledby="principlesTitle" aria-describedby="principlesIntro">
+    <button class="dialog-close" type="button" data-close="principlesDialog" aria-label="关闭人因设计说明">×</button>
+    <p class="eyebrow">HUMAN FACTORS IN THIS INTERFACE</p>
+    <h2 id="principlesTitle">这个网页用了哪些人因原则？</h2>
+    <p class="dialog-intro" id="principlesIntro">这里不是罗列术语，而是说明每一项原则用在网页的什么位置、怎样呈现，以及希望减少什么使用困难。</p>
+    <ol class="principles-list">
+      <li>
+        <div class="principle-heading"><span class="principle-number">01</span><div><h3>系统状态可见性与及时反馈</h3><p class="principle-course">课程对应：W1 概念模型与反馈</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>发送后显示“思考中”、等待文字和动画，并暂时禁用发送按钮；成功后显示实际耗时与剩余额度。</dd></div><div><dt>为什么这样设计</dt><dd>让用户知道请求正在处理、已经完成或需要等待，避免把等待误认为网页卡死并重复提交。</dd></div></dl>
+      </li>
+      <li>
+        <div class="principle-heading"><span class="principle-number">02</span><div><h3>识别优于回忆与降低记忆负担</h3><p class="principle-course">课程对应：W9 工作记忆与学习设计</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>提供三个任务入口、W1—W10 章节目录和具体示例；示例点击后填入可编辑输入框，并保留可见的聊天记录。</dd></div><div><dt>为什么这样设计</dt><dd>用户可以辨认和修改现有提示，不必先背下专业术语，也不必跨页面记住之前说过的内容。</dd></div></dl>
+      </li>
+      <li>
+        <div class="principle-heading"><span class="principle-number">03</span><div><h3>错误预防与错误恢复</h3><p class="principle-course">课程对应：W1 以人为中心、W2 人因评估</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>空白输入会提示；处理中防止重复发送；清空对话前需要确认；请求失败时保留“重试刚才的问题”，失败内容不写入后续对话记忆。</dd></div><div><dt>为什么这样设计</dt><dd>先减少可预见的误操作，失败后再给出明确原因和恢复动作，而不是只显示错误代码或责怪用户。</dd></div></dl>
+      </li>
+      <li>
+        <div class="principle-heading"><span class="principle-number">04</span><div><h3>信息层级与渐进披露</h3><p class="principle-course">课程对应：W7 显示设计、W9 记忆负荷</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>主回答先处理当前问题，完整研究目的、方法、结果、边界和链接放在可展开的“研究依据”中；知识卡按周切换。</dd></div><div><dt>为什么这样设计</dt><dd>减少首次阅读的信息量，同时保留深入核查的入口，避免简洁以牺牲证据透明度为代价。</dd></div></dl>
+      </li>
+      <li>
+        <div class="principle-heading"><span class="principle-number">05</span><div><h3>菲茨定律与触控目标设计</h3><p class="principle-course">课程对应：W1 指向运动与菲茨定律</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>发送、章节、对话框关闭等主要操作使用较大的目标与间距；手机端主要触控目标不小于 44px。</dd></div><div><dt>为什么这样设计</dt><dd>在其他条件相近时，较大的目标更容易指向，有助于降低点击难度和误触；这不表示按钮越大就必然越好。</dd></div></dl>
+      </li>
+      <li>
+        <div class="principle-heading"><span class="principle-number">06</span><div><h3>冗余编码与可辨认状态</h3><p class="principle-course">课程对应：W4 信息与冗余编码</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>等待、失败和选中状态不只改变颜色，还配合文字、动画、边框或按钮状态；研究类型同时显示文字标签。</dd></div><div><dt>为什么这样设计</dt><dd>即使颜色没有被注意或难以区分，用户仍能通过其他线索理解系统状态和证据类型。</dd></div></dl>
+      </li>
+      <li>
+        <div class="principle-heading"><span class="principle-number">07</span><div><h3>自动化透明度与信任校准</h3><p class="principle-course">课程对应：W4 告警信任、W10 人—自动化任务分配</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>明确标注“已核验文献库检索，非实时联网”；展示研究出处和结论边界，并提醒回答可能出错、需要核实。</dd></div><div><dt>为什么这样设计</dt><dd>帮助用户依据证据和限制形成适当信任，而不是把 AI 当作实时全知、永远正确的系统。</dd></div></dl>
+      </li>
+      <li>
+        <div class="principle-heading"><span class="principle-number">08</span><div><h3>隐私保护与数据最小化</h3><p class="principle-course">课程对应：W2 研究伦理与匿名化</p></div></div>
+        <dl><div><dt>用在哪里</dt><dd>输入区持续提醒不填写姓名、学号等信息；说明课程服务器会记录对话；W8 教学体验明确标注操作数据不上传。</dd></div><div><dt>为什么这样设计</dt><dd>让用户在输入前了解数据去向，减少不必要的个人信息提交，并区分课程对话与本地体验的数据处理。</dd></div></dl>
+      </li>
+    </ol>
+    <p class="principles-boundary"><strong>证据边界：</strong>以上说明记录的是设计依据和已实现的界面机制，不等于已经证明所有用户都受益。实际多轮回答质量、错误恢复和可用性仍需通过正式测试与用户反馈检验。</p>
+    <div class="dialog-actions"><button class="primary-button" type="button" data-close="principlesDialog">知道了</button></div>
+  </dialog>
+
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">开始新对话？</h2>
+    <p>当前页面中的对话内容会被清空，课程服务器上的既有记录不会被删除。</p>
+    <div class="dialog-actions">
+      <button class="text-button" type="button" data-close="resetDialog">保留当前对话</button>
+      <button class="primary-button" id="confirmReset" type="button">开始新对话</button>
+    </div>
+  </dialog>
+
+  <noscript>请启用 JavaScript 后使用工程心理学小兔助手。</noscript>
+  <script src="config.js"></script>
+  <script src="references.js"></script>
+  <script src="agent.js"></script>
+  <script src="chat.js"></script>
+  <script src="content.js"></script>
+  <script src="knowledge-cards.js"></script>
+  <script src="learning-center.js"></script>
+  <script src="learning-lab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
